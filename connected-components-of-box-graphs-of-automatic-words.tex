@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cL}{\mathcal L}
+
+\title{Connected components of box graphs of automatic words}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bell asked whether, for a $k$-automatic word $w$, the number of connected components of the variety $P_N(A_w)$, the
+reduced projection of the point space of the monomial algebra of $w$, is a $k$-regular function of $N$. This number equals the number of components of a graph $G_N$ on the factors
+of $w$ of length $N+1$, in which two factors are joined when they differ in one position and have a common infinite right
+extension. We prove that for every word of linear factor complexity the number of factors of length $N+1$ minus the
+number of components of $G_N$, and the number of edges of $G_N$, are eventually affine in $N$. This answers Bell's question positively for automatic
+words. The cycle rank of $G_N$ is eventually affine but need
+not be bounded: for a $4$-automatic word it equals $N-1$. This disproves two conjectures of Guideng.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $w=w_0w_1w_2\cdots$ be a right-infinite word over a finite alphabet $\Sigma$, let $\cL_n$ be the set of its factors
+of length $n$ and $p(n)=|\cL_n|$ its factor complexity. Let $X_w$ be the orbit closure of $w$ under the left shift
+$\sigma$, the set of right-infinite words all of whose finite factors are factors of $w$. Bell \cite{Bell} studied the
+monomial algebra $A_w$ whose nonzero monomials are the factors of $w$, and the reduced varieties $P_N(A_w)$ obtained by
+retaining the first $N+1$ coordinates of the point modules of $A_w$ \cite[Section~1]{Bell}. Their irreducible components
+correspond to maximal extendable boxes, families $S_0\times\cdots\times S_N$ of letters all of whose words have a common
+infinite right extension in $X_w$. Bell proved that when $p(n)=O(n)$ the number of maximal extendable boxes of each
+positive dimension is eventually affine \cite[Theorem~4.6]{Bell}, and that the number of all maximal extendable boxes is
+$k$-regular when $w$ is $k$-automatic \cite[Theorem~5.4]{Bell}.
+Irreducible components can meet, and the number of connected components of $P_N(A_w)$ is the subject of
+\cite[Question~8.1]{Bell}: for a $k$-automatic word $w$, is it always $k$-regular? Bell put the question in terms of words
+\cite[Section~8]{Bell}. Let $G_N$ be the graph with vertex set $\cL_{N+1}$, in which $u$ and $v$ are joined when they
+differ in exactly one position and there is an infinite word $z$ with $uz,vz\in X_w$. The words of an extendable box are
+connected through its coordinate edges, and two irreducible components meet exactly when their boxes share a word, so the
+number of connected components of $P_N(A_w)$ is the number $\kappa(N)$ of components of $G_N$.
+
+Let $E(N)$ be the number of edges of $G_N$ and $\beta_1(G_N)$ its cycle rank, so that
+$\kappa(N)=p(N+1)-E(N)+\beta_1(G_N)$. Guideng proved that $p(N+1)$ and $E(N)$ are $k$-regular for a $k$-automatic word,
+so that $\kappa$ is $k$-regular if and only if $\beta_1(G_N)$ is \cite[Theorem~5]{Gu}. He computed $G_N$ for the
+period-doubling, paperfolding, Thue--Morse, Rudin--Shapiro and Mephisto waltz words and for a ternary $3$-automatic word,
+which answers the question for these six words \cite[Theorems~8 and~10]{Gu}. In each computed case the cycle rank is
+constant, and Guideng conjectured that $\beta_1(G_N)$ is eventually constant for every word of linear complexity
+\cite[Conjecture~11]{Gu} and, more strongly, that the Ihara zeta function of $G_N$ is eventually constant
+\cite[Conjecture~13]{Gu}.
+
+We prove that for words of linear complexity the component count differs from the factor complexity by an eventually
+affine function, and that the number of edges is eventually affine.
+
+\begin{theorem}\label{thm:affine}
+Suppose that $p(n)=O(n)$. Then there are integers $A\ge0$, $B$, $A'\ge0$ and $B'$ such that for all sufficiently
+large $N$
+\[
+p(N+1)-\kappa(N)=AN+B\qquad\text{and}\qquad E(N)=A'N+B'.
+\]
+In particular $\beta_1(G_N)=(A'-A)N+B'-B$ for all sufficiently large $N$.
+\end{theorem}
+
+In words: going from $G_{N}$ to $G_{N+1}$, all but a bounded number of the new edges and of the merges of components
+happen in the same way at every step, so the irregular part of $\kappa$ is the irregular part of the factor complexity.
+Theorem~\ref{thm:affine} is proved in Section~\ref{sec:proof}, Corollary~\ref{cor:auto} in Section~\ref{sec:auto} and
+Theorem~\ref{thm:counter} in Section~\ref{sec:counter}; Section~\ref{sec:templates} reduces the edges of all the graphs
+to finitely many templates.
+
+Combined with the theorem of Charlier, Rampersad and Shallit that the factor complexity of an automatic word is regular
+\cite[Theorem~24]{CRS}, it answers Bell's question.
+
+\begin{corollary}\label{cor:auto}
+For every $k$-automatic word $w$ over a finite alphabet, the sequences $\kappa(N)$, $E(N)$ and $\beta_1(G_N)$ are
+$k$-regular. Consequently the number of connected components of $P_N(A_w)$ is $k$-regular.
+\end{corollary}
+
+The cycle rank, however, can grow.
+
+\begin{theorem}\label{thm:counter}
+Let $S=\{4^j,\,2\cdot4^j,\,2\cdot4^j+2:j\ge0\}$ and let $w_n=1$ for $n\in S$ and $w_n=0$ otherwise. Then $w$ is
+$4$-automatic, and for every $N\ge1$ the graph $G_N$ has $3N-1$ edges, $\beta_1(G_N)=N-1$, and $G_N$ has exactly
+$N-1$ cycles of length four and no cycles of length one, two or three.
+\end{theorem}
+
+So \cite[Conjecture~11]{Gu} fails, and since the number of closed non-backtracking tailless walks of length four in
+$G_N$, which is determined by the Ihara zeta function, is $8(N-1)$, \cite[Conjecture~13]{Gu} fails as well. By
+Theorem~\ref{thm:affine} the cycle rank is always eventually affine, and Corollary~\ref{cor:auto} shows that its
+growth does not affect Bell's question. The word of Theorem~\ref{thm:counter} is not uniformly recurrent, while the words of
+\cite[Table~2]{Gu} are, except the Cantor word generated by $1\mapsto101$, $0\mapsto000$, and for all of them the cycle rank is constant
+\cite[Table~2]{Gu}. Whether the cycle rank is eventually constant for uniformly recurrent words is the first open problem
+in Section~\ref{sec:open}.
+
+The proof of Theorem~\ref{thm:affine} follows the method Bell used for maximal boxes \cite[Lemmas~4.4 and~4.5]{Bell}.
+The edges of all the graphs $G_N$ are windows of finitely many infinite or left-bounded templates
+(Lemma~\ref{lem:template}), and the contribution of a template to the number of edges and of component mergers is
+monotone in the size of the window (Lemmas~\ref{lem:mono} and~\ref{lem:emono}). For edges this is adapted from Bell's
+count of distinct windows \cite[Lemma~4.5]{Bell}; the new point is that component mergers, which are not first-order properties of the
+template windows, are monotone as well once the edges are inserted in a fixed order.
+
+\section{Windows of left-special words}\label{sec:templates}
+
+Throughout, $p(n)=O(n)$ and $X=X_w$. We write $\cL_m$ for the factors of length $m$ and $H_m=G_{m-1}$, so that $H_m$ has
+vertex set $\cL_m$. Since $\sigma(X)\subseteq X$, if $az\in X$ for a letter $a$ then $z\in X$. An infinite word $z$ is
+\emph{left special} if $az,bz\in X$ for two distinct letters $a,b$.
+
+A \emph{template} consists of an extent $L\in\NN\cup\{\infty\}$ and two letter sequences indexed by the integers $\ge-L$
+(all of $\Z$ if $L=\infty$) that agree except at index $0$ and such that, for every $i\le L$, both sequences restricted
+to the indices $\ge-i$ are elements of $X$. For $0\le i\le L$ and $j\ge0$ the \emph{window} of the template on $[-i,j]$
+is the pair of words of length $i+j+1$ obtained by restricting the two sequences to $[-i,j]$; it is an edge of
+$H_{i+j+1}$ whose two words differ in position $i$, positions being numbered from $0$.
+
+\begin{lemma}\label{lem:template}
+There is a finite family of templates such that every edge of every $H_m$ is a window of one of them.
+\end{lemma}
+
+\begin{proof}
+There are finitely many left-special infinite words. Indeed, a word of $\cL_n$ without a left extension occurs in $w$
+only at position $0$, so at most one such word exists. If $z_1,\dots,z_q$ are distinct left-special words, their
+prefixes of length $n$ are distinct and each has two left extensions for all large $n$, and counting the factors of length
+$n+1$ by their suffixes of length $n$ gives $p(n+1)-p(n)\ge q-1$ for all large $n$. Summing, $q\le C+1$ if
+$p(n)\le Cn$ for large $n$. This is the case $r_X\le1$ of \cite[Lemma~4.1]{Bell}.
+
+Fix a left-special $z$ and distinct letters $a,b$ with $az,bz\in X$. The finite words $v$ with $vaz,vbz\in X$ form a
+tree $T$ rooted at the empty word, the children of $v$ being the words $cv\in T$ with $c\in\Sigma$. At least one of $az$,
+$bz$ is not purely periodic: if both were, with periods $h$ and $h'$, their letters at index $hh'$ would be $a$ and $b$,
+but these letters are both $z_{hh'-1}$. Let $y\in\{az,bz\}$ be such a word. A vertex $v$ of $T$ with two children $cv$,
+$c'v$ gives the left-special word $vy$, and $v\mapsto vy$ is injective: vertices of equal length with $vy=v'y$ are equal,
+and if $v'=vt$ with $t$ nonempty then $vy=vty$ forces $y=ty$, so $y$ would be purely periodic. Hence $T$ has finitely many
+branching vertices, and since every vertex has at most $|\Sigma|$ children, $T$ has finitely many maximal paths from the
+root, each finite or infinite. Each maximal path, read from the root, is a finite or left-infinite word $\cdots c_2c_1$;
+placing it at the indices $<0$, the letters $a$ and $b$ at index $0$ and $z$ at the indices $>0$ gives a template, by
+the definition of $T$ and the shift invariance of $X$. There are finitely many triples $(z,a,b)$ and finitely many
+maximal paths for each, so the family is finite.
+
+Let $u,v$ be an edge of $H_m$, differing in position $i$, with $uz_0,vz_0\in X$. Write $u=sat$ and $v=sbt$ with
+$|s|=i$. Then $z=tz_0$ is left special, $s$ is a vertex of the tree of $(z,a,b)$, and a maximal path through $s$ gives a
+template whose window on $[-i,m-1-i]$ is $\{u,v\}$.
+\end{proof}
+
+Fix an enumeration $T_1,\dots,T_s$ of the family of Lemma~\ref{lem:template}, and let $L_h$ be the extent of $T_h$. We
+regard a window as an unordered pair of words.
+
+\begin{lemma}\label{lem:restrict}
+Let $i'\le i$ and $j'\le j$. Restricting words of length $i+j+1$, indexed by $[-i,j]$, to the indices $[-i',j']$ maps
+vertices of $H_{i+j+1}$ to vertices of $H_{i'+j'+1}$, maps an edge whose two words differ at an index in $[-i',j']$ to
+an edge, and maps any other edge to a single vertex. The window of a template on $[-i,j]$ restricts to its window on
+$[-i',j']$.
+\end{lemma}
+
+\begin{proof}
+Factors restrict to factors. If $u,v$ differ at an index in $[-i',j']$ and $uz,vz\in X$, the deleted letters on the right
+are common to $u$ and $v$, so prefixing them to $z$ gives a common continuation of the restrictions, and deleting letters
+on the left keeps the words in $X$ by shift invariance. The last two statements are immediate.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:affine}}\label{sec:proof}
+
+\subsection*{Component mergers}
+For $m\ge1$ build $H_m$ from its vertex set by inserting the template windows in decreasing order of the position
+$m-1,m-2,\dots,0$ in which their two words differ, and at each position the windows of $T_1,\dots,T_s$ in this order,
+skipping a template whose window is not defined. By Lemma~\ref{lem:template} this inserts
+every edge of $H_m$, possibly several times. Each insertion lowers the number of components by one if its two words lie
+in different components just before it, and by zero otherwise. For $i,j\ge0$ with $i\le L_h$ let
+$\varepsilon_h(i,j)\in\{0,1\}$ be this decrease for the window of $T_h$ on $[-i,j]$ in $H_{i+j+1}$, and put
+$\varepsilon_h(i,j)=0$ if $i>L_h$. Then
+\begin{equation}\label{eq:sum}
+p(m)-\kappa(m-1)=\sum_{i=0}^{m-1}\sum_{h=1}^{s}\varepsilon_h(i,m-1-i).
+\end{equation}
+
+\begin{lemma}\label{lem:mono}
+On $\{(i,j):i\le L_h\}$ the indicator $\varepsilon_h(i,j)$ is nondecreasing in $i$ and in $j$.
+\end{lemma}
+
+\begin{proof}
+Let $i'\le i\le L_h$ and $j'\le j$, and suppose that $\varepsilon_h(i,j)=0$: the two words of the window of $T_h$ on
+$[-i,j]$ are joined by a path in the graph built before this window is inserted. That graph consists of the edges
+differing at indices in $(0,j]$ and the windows on $[-i,j]$ of the templates $T_\ell$ with $\ell<h$ and $i\le L_\ell$.
+Restrict to $[-i',j']$ by Lemma~\ref{lem:restrict}. An edge differing at an index in $(0,j']$ becomes an edge differing at
+that index, an edge differing at an index in $(j',j]$ becomes a single vertex, and the window of $T_\ell$ becomes the
+window of $T_\ell$ on $[-i',j']$, which is defined since $i'\le L_\ell$ and is inserted before that of $T_h$. The path
+becomes a walk joining the two words of the window of $T_h$ on $[-i',j']$ in the graph built before that window is
+inserted, so $\varepsilon_h(i',j')=0$.
+\end{proof}
+
+A function on $\NN^2$ with values in $\{0,1\}$ that is nondecreasing in both variables is either identically $0$ or equal
+to $1$ on a quadrant $\{i\ge i_0,\,j\ge j_0\}$. If $L_h=\infty$, apply this to $\varepsilon_h$; if $L_h<\infty$, then
+$\varepsilon_h(i,j)=0$ for $i>L_h$. Hence there are $M\ge1$ and $A\ge0$ with
+$\sum_h\varepsilon_h(i,j)=A$ whenever $i,j\ge M$. For fixed $i<M$ the sum $\sum_h\varepsilon_h(i,j)$ is nondecreasing and
+bounded in $j$ (Lemma~\ref{lem:mono}, the set of templates with $i\le L_h$ not depending on $j$), hence eventually
+constant; for fixed $j<M$ the same holds in $i$, since the templates of finite extent drop out for $i$ large and the
+others contribute nondecreasing terms. So for $m$ large the $2M$ terms of \eqref{eq:sum} with $i<M$ or $m-1-i<M$ have a
+constant total $D$, and each of the remaining $m-2M$ terms equals $A$. With $m=N+1$ this gives $p(N+1)-\kappa(N)=AN+B$
+with $B=D+A(1-2M)$.
+
+\subsection*{Edges}
+For $i\le L_h$ let $\delta_h(i,j)=1$ if the window of $T_h$ on $[-i,j]$ differs from the windows on $[-i,j]$ of all
+$T_\ell$ with $\ell<h$ and $i\le L_\ell$, and $\delta_h(i,j)=0$ otherwise; put $\delta_h(i,j)=0$ for $i>L_h$. Edges
+differing in different positions are different, and by Lemma~\ref{lem:template} every edge of $H_m$ differing in
+position $i$ is the window on $[-i,m-1-i]$ of a first template, so
+\begin{equation}\label{eq:edges}
+E(m-1)=\sum_{i=0}^{m-1}\sum_{h=1}^{s}\delta_h(i,m-1-i).
+\end{equation}
+
+\begin{lemma}\label{lem:emono}
+On $\{(i,j):i\le L_h\}$ the indicator $\delta_h(i,j)$ is nondecreasing in $i$ and in $j$.
+\end{lemma}
+
+\begin{proof}
+Let $i'\le i\le L_h$ and $j'\le j$. If the windows of $T_h$ and $T_\ell$ on $[-i,j]$ coincide, so do their windows on
+$[-i',j']$, by Lemma~\ref{lem:restrict}, and every $T_\ell$ with $i\le L_\ell$ also has $i'\le L_\ell$. So
+$\delta_h(i,j)=0$ implies $\delta_h(i',j')=0$.
+\end{proof}
+
+The argument after Lemma~\ref{lem:mono}, applied to $\delta_h$ and \eqref{eq:edges}, gives $E(N)=A'N+B'$ for large $N$.
+Finally $\beta_1(G_N)=E(N)-p(N+1)+\kappa(N)$, since $G_N$ has $p(N+1)$ vertices. This proves Theorem~\ref{thm:affine}.
+
+\section{Automatic words}\label{sec:auto}
+
+For $k\ge2$, the $k$-kernel of a sequence $s$ on $\NN$ is the set of sequences $n\mapsto s(k^en+r)$ with $e\ge0$ and
+$0\le r<k^e$. A word is $k$-automatic if and only if its $k$-kernel is finite, and an integer sequence is $k$-regular if
+the $\Z$-module generated by its $k$-kernel is finitely generated; see \cite[Section~3]{Bell} and \cite{AS}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:auto}]
+Let $w$ be $k$-automatic with finite kernel $K$. For $m\ge1$ let $e$ be least with $k^e\ge m$. The block
+$w_{k^en}\cdots w_{k^en+k^e-1}$ is determined by the letters $s(n)$, $s\in K$, so there are at most $|\Sigma|^{|K|}$ such
+blocks, and every factor of length $m$ is determined by its offset in a block and two consecutive blocks. Hence
+$p(m)\le k^e|\Sigma|^{2|K|}<km|\Sigma|^{2|K|}$, and Theorem~\ref{thm:affine} applies.
+
+The sequence $p$ is $k$-regular by \cite[Theorem~24]{CRS}. The kernel of $n\mapsto p(n+1)$ consists of sequences
+$n\mapsto p(k^en+r+1)$, each of which is a kernel sequence of $p$ or, when $r+1=k^e$, the shift $n\mapsto q(n+1)$ of the
+kernel sequence $q(n)=p(k^en)$; so it lies in $M+M'$, where $M$ is the module generated by the kernel of $p$ and $M'$ the
+module of the shifts of its elements, and $M+M'$ is finitely generated. An affine sequence $an+b$ is $k$-regular, its
+kernel lying in the module spanned by $n\mapsto n$ and $n\mapsto1$. A sequence of finite support is $k$-regular, since for
+$k^e$ larger than its support every kernel sequence with exponent $e$ vanishes except possibly at $n=0$. Submodules of
+finitely generated $\Z$-modules are finitely generated, so sums and differences of $k$-regular sequences are $k$-regular.
+By Theorem~\ref{thm:affine}, $\kappa(N)$ differs from $p(N+1)-AN-B$ by a sequence of finite support, and $E(N)$ from
+$A'N+B'$, so $\kappa$, $E$ and $\beta_1(G_N)=E(N)-p(N+1)+\kappa(N)$ are $k$-regular. The last statement is the
+identification of \cite[Section~8]{Bell} recalled in the introduction.
+\end{proof}
+
+\section{The counterexample}\label{sec:counter}
+
+This section proves Theorem~\ref{thm:counter} by finding all left-special infinite words of $X_w$ and reading off the
+edges of $G_N$ as in the proof of Lemma~\ref{lem:template}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+In base $4$ the elements of $S$ are the words $10^r$, $20^r$ and $20^r2$ with $r\ge0$ (the case $j=0$ of $2\cdot4^j+2$
+is $4$, written $10$). A finite automaton reading the base-$4$ digits of $n$ from the most significant one recognizes
+this language with five states (start; read $10^r$; read $20^r$; read $20^r2$; reject), so $w$ is $4$-automatic.
+
+\emph{The orbit closure.} In increasing order the elements of $S$ near $4^j$ are $2\cdot4^{j-1}+2<4^j<2\cdot4^j<
+2\cdot4^j+2<4^{j+1}$, with gaps $2\cdot4^{j-1}-2$, $4^j$, $2$ and $2\cdot4^j-2$. Apart from the gaps $2$, all gaps tend
+to infinity. So for every $L$, every window of $w$ of length $L$ far
+enough from the origin contains no $1$, a single $1$, or exactly the two $1$'s of a pair $2\cdot4^j,2\cdot4^j+2$. An
+element of $X$ is either $\sigma^nw$ for some $n$, with infinitely many $1$'s, or a limit of $\sigma^{n_r}w$ with
+$n_r\to\infty$, and the latter are exactly
+\[
+0^\infty,\qquad 0^c10^\infty,\qquad 0^c1010^\infty\qquad(c\ge0),
+\]
+all of which occur, as limits of the shifts of $w$ by $4^j+1$, $4^j-c$ and $2\cdot4^j-c$.
+
+\emph{Left-special words.} If $z$ has infinitely many $1$'s and $0z,1z\in X$, then $0z=\sigma^nw$ and $1z=\sigma^{n'}w$ with
+$n\ne n'$, and $\sigma^{n+1}w=\sigma^{n'+1}w$, which is impossible since $w$ is not eventually periodic. If $z$ has finitely
+many $1$'s, then $1z$ is $10^\infty$ or $1010^\infty$. So the left-special words are $0^\infty$ and $010^\infty$, both
+with the letters $0,1$.
+
+\emph{The edges.} Let $m=N+1\ge2$ and write $e_a$ for the word of length $m$ with a single $1$ in position $a$ and
+$f_a=e_a+e_{a+2}$ for the word with $1$'s in positions $a$ and $a+2$. By the proof of Lemma~\ref{lem:template} an edge of
+$H_m$ has the form $\{s0t,s1t\}$ where $tz_0$ is left special. If $tz_0=0^\infty$, then $s10^\infty\in X$ forces $s=0^i$
+or $s=0^{i-2}10$, giving the edges $\{0^m,e_i\}$ for $0\le i\le m-1$ and $\{e_a,f_a\}$ for $0\le a\le m-3$. If
+$tz_0=010^\infty$, then $s1010^\infty\in X$ forces $s=0^i$, giving $\{e_{i+2},f_i\}$ for $i\le m-3$ and, when
+$i\ge m-2$, again an edge $\{0^m,e_i\}$. All these words are factors of $w$. Hence $G_N$ has exactly
+$m+2(m-2)=3N-1$ edges; they span the $2m-1$ vertices $0^m$, $e_a$, $f_a$, which form one component, and every other
+vertex is isolated. Therefore $\beta_1(G_N)=(3m-4)-(2m-1)+1=m-2=N-1$.
+
+\emph{Short cycles.} $G_N$ is a simple graph, and it is bipartite with parts $\{0^m\}\cup\{f_a\}$ and $\{e_a\}$, so it
+has no cycles of length one, two or three. A cycle of length four joins two vertices of the first part through two common
+neighbours. The common neighbours of $0^m$ and $f_a$ are $e_a$ and $e_{a+2}$, while $f_a$ and $f_b$ with $a\ne b$ have at
+most one common neighbour. So the cycles of length four are $0^m,e_a,f_a,e_{a+2}$ for $0\le a\le m-3$, and there are
+$N-1$ of them.
+\end{proof}
+
+The Ihara zeta function of a finite graph satisfies $\log Z(u)=\sum_{\ell\ge1}N_\ell u^\ell/\ell$, where $N_\ell$ is the
+number of closed non-backtracking tailless walks of length $\ell$ with a marked starting point \cite{Te}. In a simple
+bipartite graph such a walk of length four traverses a cycle of length four, and each cycle gives eight walks, so
+$N_4=8(N-1)$ for $G_N$, which is not eventually constant.
+
+\begin{example}\label{ex:pow2}
+For the word of \cite[Example~5.6]{Bell}, with $w_n=1$ exactly when $n$ is a power of $2$, the same argument gives the
+orbit closure $\{\sigma^nw\}\cup\{0^\infty\}\cup\{0^c10^\infty\}$, the single left-special word $0^\infty$, and the edges
+$\{0^{N+1},e_i\}$, $0\le i\le N$. So $G_N$ is a star with $N+1$ edges and isolated vertices, $\beta_1(G_N)=0$ and
+$\kappa(N)=p(N+1)-N-1$. Bell computed $p(2^r)=3\cdot2^{r-1}+2$ and $p(3\cdot2^{r-1})=5\cdot2^{r-1}+2$ for $r\ge2$
+\cite[Example~5.6]{Bell}, so $p$, and with it $\kappa$, is not eventually affine; the affine statement of
+Theorem~\ref{thm:affine} concerns the difference $p(N+1)-\kappa(N)$.
+\end{example}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Uniformly recurrent words.} If $w$ is uniformly recurrent and $p(n)=O(n)$, is $\beta_1(G_N)$ eventually
+constant, that is, is $A'=A$ in Theorem~\ref{thm:affine}? The proof stops because nothing in it relates the two slopes:
+$A$ counts the templates whose windows eventually merge two components and $A'$ the templates whose windows are eventually
+new edges, and the word of Theorem~\ref{thm:counter} has $A'-A=1$ because its two left-special words $0^\infty$ and
+$010^\infty$ carry a ladder of squares that a uniformly recurrent word, in which the factor $101$ would recur with bounded
+gaps, is not known to produce. In all the words of \cite[Table~2]{Gu} the cycle rank is constant for $N\ge1$, and all of them except the Cantor word
+are uniformly recurrent.
+\item \emph{The slopes.} Is there a formula for $A$ and $A'$ in terms of the left-special infinite words of $X_w$ and
+their trees of left extensions? In the examples above $A$ is the number of templates of infinite extent whose window
+eventually merges two components, but the proof gives no bound on the threshold beyond which
+$p(N+1)-\kappa(N)$ is affine: the threshold depends on the depth of the last branching vertex of each tree in the proof
+of Lemma~\ref{lem:template}, which the complexity bound alone does not control.
+\item \emph{Higher homology of the variety.} The graph $G_N$ records which irreducible components of $P_N(A_w)$ meet. Is
+the number of irreducible components of $P_N(A_w)$ through a given point, or the first Betti number of the nerve of its
+irreducible components, eventually affine when $p(n)=O(n)$? The proof stops at Lemma~\ref{lem:mono}: the nerve involves
+intersections of several boxes, and restriction maps boxes of positive dimension to boxes that need not be maximal.
+\item \emph{Cycles of fixed length.} After Theorem~\ref{thm:counter}, is the number of cycles of length $\ell$ in $G_N$,
+or the number $N_\ell$ of closed non-backtracking tailless walks of length $\ell$, eventually affine in $N$ for each
+fixed $\ell$? The argument of Lemma~\ref{lem:emono} does not extend: a cycle uses windows of several templates at
+different positions, and restricting the words can collapse it to a shorter closed walk or to a single vertex, so the
+indicator that a given configuration of windows forms a new cycle need not be monotone.
+\item \emph{Slightly superlinear complexity.} Bell showed that the counts of maximal boxes of positive dimension can
+grow faster than linearly when $p(n)/n$ tends to infinity arbitrarily slowly \cite[Theorem~6.1]{Bell}. Can
+$p(N+1)-\kappa(N)$ then fail to be eventually affine, or even grow faster than linearly? The proof uses linear
+complexity only in Lemma~\ref{lem:template}, to bound the number of left-special infinite words, and without that bound
+the family of templates is infinite and the boundary sum in the proof of Theorem~\ref{thm:affine} need not stabilize.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_graphs.py} uses Python~3 and its standard library. It
+builds $G_N$ from a long prefix of each word, joining two factors that differ in one position when they are followed in
+the prefix by the same word of length $6N+6$, and checks that a continuation of length $12N+12$ gives the same graph. It
+asserts, for $N\le21$, the values proved by Guideng for the Thue--Morse, period-doubling and ternary words
+\cite[Theorems~8 and~10]{Gu} and those he computed for the tribonacci word \cite[Table~2]{Gu} ($E(N)=2$, $N+1$, $9$ and
+$4$, with cycle rank $0$, $0$, $3$ and $1$), the values of Theorem~\ref{thm:counter} including the number of cycles of
+length four, and those of Example~\ref{ex:pow2} together with Bell's values $p(8)=14$, $p(12)=22$ and $p(16)=26$. These computations
+illustrate the statements and are not used in the proofs. Its output is \texttt{CHECK.log}. Both are distributed with
+the source files. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+J.-P.~Allouche and J.~Shallit, \emph{The ring of $k$-regular sequences}, Theoret.\ Comput.\ Sci.\ \textbf{98} (1992),
+163--197. \url{https://doi.org/10.1016/0304-3975(92)90001-V}
+
+\bibitem{Bell}
+J.~Bell, \emph{Boxes in infinite words: complexity, automata, and point modules}, preprint, arXiv:2611.21772v1, 2026.
+\url{https://arxiv.org/abs/2611.21772}
+
+\bibitem{CRS}
+\'E.~Charlier, N.~Rampersad and J.~Shallit, \emph{Enumeration and decidable properties of automatic sequences},
+Internat.\ J.\ Found.\ Comput.\ Sci.\ \textbf{23} (2012), 1035--1066. \url{https://doi.org/10.1142/S0129054112400448};
+theorem numbers as in arXiv:1102.3698v2.
+
+\bibitem{Gu}
+E.~Guideng, \emph{The cycle rank of the box graph of an automatic word}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24383884}
+
+\bibitem{Te}
+A.~Terras, \emph{Zeta Functions of Graphs: A Stroll through the Garden}, Cambridge Stud.\ Adv.\ Math.\ \textbf{128},
+Cambridge University Press, Cambridge, 2011. \url{https://doi.org/10.1017/CBO9780511760426}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~8.1 of \cite{Bell} was taken. An OpenAI Codex session (model
+gpt-6.2-sol) gave Theorem~\ref{thm:affine} for the component count, with Lemmas~\ref{lem:template} and~\ref{lem:mono},
+and Corollary~\ref{cor:auto}, and a second Codex session audited that proof without seeing the first session's notes. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as reviewer, proved the
+statement on edges; the reviewer proposed the word of Theorem~\ref{thm:counter}, and the session proved
+Theorem~\ref{thm:counter} and Example~\ref{ex:pow2}, wrote the present text and the script, and checked the citations
+against the sources. Another Claude session read the proofs. The question and the identification of the components of
+$P_N(A_w)$ with those of $G_N$ are Bell's \cite{Bell}, and the template construction follows his Lemmas~4.4 and~4.5; the
+decomposition of $\kappa$ through the cycle rank and the conjectures disproved here are Guideng's \cite{Gu}; the
+regularity of the factor complexity is the theorem of Charlier, Rampersad and Shallit \cite{CRS}. No proof assistant was
+used. The human author directed and authorized the final release of this paper, stands behind every mathematical claim,
+citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}

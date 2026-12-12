@@ -1,0 +1,127 @@
+thue-morse       N= 1 p=   4 kappa=   2 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 2 p=   6 kappa=   4 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 3 p=  10 kappa=   8 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 4 p=  12 kappa=  10 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 5 p=  16 kappa=  14 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 6 p=  20 kappa=  18 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 7 p=  22 kappa=  20 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 8 p=  24 kappa=  22 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N= 9 p=  28 kappa=  26 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=10 p=  32 kappa=  30 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=11 p=  36 kappa=  34 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=12 p=  40 kappa=  38 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=13 p=  42 kappa=  40 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=14 p=  44 kappa=  42 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=15 p=  46 kappa=  44 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=16 p=  48 kappa=  46 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=17 p=  52 kappa=  50 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=18 p=  56 kappa=  54 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=19 p=  60 kappa=  58 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=20 p=  64 kappa=  62 E=  2 beta1=  0 p-kappa=  2
+thue-morse       N=21 p=  68 kappa=  66 E=  2 beta1=  0 p-kappa=  2
+period-doubling  N= 1 p=   3 kappa=   1 E=  2 beta1=  0 p-kappa=  2
+period-doubling  N= 2 p=   5 kappa=   2 E=  3 beta1=  0 p-kappa=  3
+period-doubling  N= 3 p=   6 kappa=   2 E=  4 beta1=  0 p-kappa=  4
+period-doubling  N= 4 p=   8 kappa=   3 E=  5 beta1=  0 p-kappa=  5
+period-doubling  N= 5 p=  10 kappa=   4 E=  6 beta1=  0 p-kappa=  6
+period-doubling  N= 6 p=  11 kappa=   4 E=  7 beta1=  0 p-kappa=  7
+period-doubling  N= 7 p=  12 kappa=   4 E=  8 beta1=  0 p-kappa=  8
+period-doubling  N= 8 p=  14 kappa=   5 E=  9 beta1=  0 p-kappa=  9
+period-doubling  N= 9 p=  16 kappa=   6 E= 10 beta1=  0 p-kappa= 10
+period-doubling  N=10 p=  18 kappa=   7 E= 11 beta1=  0 p-kappa= 11
+period-doubling  N=11 p=  20 kappa=   8 E= 12 beta1=  0 p-kappa= 12
+period-doubling  N=12 p=  21 kappa=   8 E= 13 beta1=  0 p-kappa= 13
+period-doubling  N=13 p=  22 kappa=   8 E= 14 beta1=  0 p-kappa= 14
+period-doubling  N=14 p=  23 kappa=   8 E= 15 beta1=  0 p-kappa= 15
+period-doubling  N=15 p=  24 kappa=   8 E= 16 beta1=  0 p-kappa= 16
+period-doubling  N=16 p=  26 kappa=   9 E= 17 beta1=  0 p-kappa= 17
+period-doubling  N=17 p=  28 kappa=  10 E= 18 beta1=  0 p-kappa= 18
+period-doubling  N=18 p=  30 kappa=  11 E= 19 beta1=  0 p-kappa= 19
+period-doubling  N=19 p=  32 kappa=  12 E= 20 beta1=  0 p-kappa= 20
+period-doubling  N=20 p=  34 kappa=  13 E= 21 beta1=  0 p-kappa= 21
+period-doubling  N=21 p=  36 kappa=  14 E= 22 beta1=  0 p-kappa= 22
+ternary          N= 1 p=   9 kappa=   3 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 2 p=  15 kappa=   9 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 3 p=  21 kappa=  15 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 4 p=  30 kappa=  24 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 5 p=  39 kappa=  33 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 6 p=  45 kappa=  39 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 7 p=  51 kappa=  45 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 8 p=  57 kappa=  51 E=  9 beta1=  3 p-kappa=  6
+ternary          N= 9 p=  63 kappa=  57 E=  9 beta1=  3 p-kappa=  6
+ternary          N=10 p=  72 kappa=  66 E=  9 beta1=  3 p-kappa=  6
+ternary          N=11 p=  81 kappa=  75 E=  9 beta1=  3 p-kappa=  6
+ternary          N=12 p=  90 kappa=  84 E=  9 beta1=  3 p-kappa=  6
+ternary          N=13 p=  99 kappa=  93 E=  9 beta1=  3 p-kappa=  6
+ternary          N=14 p= 108 kappa= 102 E=  9 beta1=  3 p-kappa=  6
+ternary          N=15 p= 117 kappa= 111 E=  9 beta1=  3 p-kappa=  6
+ternary          N=16 p= 123 kappa= 117 E=  9 beta1=  3 p-kappa=  6
+ternary          N=17 p= 129 kappa= 123 E=  9 beta1=  3 p-kappa=  6
+ternary          N=18 p= 135 kappa= 129 E=  9 beta1=  3 p-kappa=  6
+ternary          N=19 p= 141 kappa= 135 E=  9 beta1=  3 p-kappa=  6
+ternary          N=20 p= 147 kappa= 141 E=  9 beta1=  3 p-kappa=  6
+ternary          N=21 p= 153 kappa= 147 E=  9 beta1=  3 p-kappa=  6
+tribonacci       N= 1 p=   5 kappa=   2 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 2 p=   7 kappa=   4 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 3 p=   9 kappa=   6 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 4 p=  11 kappa=   8 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 5 p=  13 kappa=  10 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 6 p=  15 kappa=  12 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 7 p=  17 kappa=  14 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 8 p=  19 kappa=  16 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N= 9 p=  21 kappa=  18 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=10 p=  23 kappa=  20 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=11 p=  25 kappa=  22 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=12 p=  27 kappa=  24 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=13 p=  29 kappa=  26 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=14 p=  31 kappa=  28 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=15 p=  33 kappa=  30 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=16 p=  35 kappa=  32 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=17 p=  37 kappa=  34 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=18 p=  39 kappa=  36 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=19 p=  41 kappa=  38 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=20 p=  43 kappa=  40 E=  4 beta1=  1 p-kappa=  3
+tribonacci       N=21 p=  45 kappa=  42 E=  4 beta1=  1 p-kappa=  3
+S4               N= 1 p=   4 kappa=   2 E=  2 beta1=  0 p-kappa=  2 four-cycles=0
+S4               N= 2 p=   7 kappa=   3 E=  5 beta1=  1 p-kappa=  4 four-cycles=1
+S4               N= 3 p=   9 kappa=   3 E=  8 beta1=  2 p-kappa=  6 four-cycles=2
+S4               N= 4 p=  12 kappa=   4 E= 11 beta1=  3 p-kappa=  8 four-cycles=3
+S4               N= 5 p=  15 kappa=   5 E= 14 beta1=  4 p-kappa= 10 four-cycles=4
+S4               N= 6 p=  19 kappa=   7 E= 17 beta1=  5 p-kappa= 12 four-cycles=5
+S4               N= 7 p=  22 kappa=   8 E= 20 beta1=  6 p-kappa= 14 four-cycles=6
+S4               N= 8 p=  25 kappa=   9 E= 23 beta1=  7 p-kappa= 16 four-cycles=7
+S4               N= 9 p=  28 kappa=  10 E= 26 beta1=  8 p-kappa= 18 four-cycles=8
+S4               N=10 p=  31 kappa=  11 E= 29 beta1=  9 p-kappa= 20 four-cycles=9
+S4               N=11 p=  34 kappa=  12 E= 32 beta1= 10 p-kappa= 22 four-cycles=10
+S4               N=12 p=  36 kappa=  12 E= 35 beta1= 11 p-kappa= 24 four-cycles=11
+S4               N=13 p=  38 kappa=  12 E= 38 beta1= 12 p-kappa= 26 four-cycles=12
+S4               N=14 p=  40 kappa=  12 E= 41 beta1= 13 p-kappa= 28 four-cycles=13
+S4               N=15 p=  42 kappa=  12 E= 44 beta1= 14 p-kappa= 30 four-cycles=14
+S4               N=16 p=  45 kappa=  13 E= 47 beta1= 15 p-kappa= 32 four-cycles=15
+S4               N=17 p=  48 kappa=  14 E= 50 beta1= 16 p-kappa= 34 four-cycles=16
+S4               N=18 p=  51 kappa=  15 E= 53 beta1= 17 p-kappa= 36 four-cycles=17
+S4               N=19 p=  54 kappa=  16 E= 56 beta1= 18 p-kappa= 38 four-cycles=18
+S4               N=20 p=  57 kappa=  17 E= 59 beta1= 19 p-kappa= 40 four-cycles=19
+S4               N=21 p=  60 kappa=  18 E= 62 beta1= 20 p-kappa= 42 four-cycles=20
+pow2             N= 1 p=   4 kappa=   2 E=  2 beta1=  0 p-kappa=  2
+pow2             N= 2 p=   7 kappa=   4 E=  3 beta1=  0 p-kappa=  3
+pow2             N= 3 p=   8 kappa=   4 E=  4 beta1=  0 p-kappa=  4
+pow2             N= 4 p=  10 kappa=   5 E=  5 beta1=  0 p-kappa=  5
+pow2             N= 5 p=  12 kappa=   6 E=  6 beta1=  0 p-kappa=  6
+pow2             N= 6 p=  13 kappa=   6 E=  7 beta1=  0 p-kappa=  7
+pow2             N= 7 p=  14 kappa=   6 E=  8 beta1=  0 p-kappa=  8 (Bell: p(8)=14)
+pow2             N= 8 p=  16 kappa=   7 E=  9 beta1=  0 p-kappa=  9
+pow2             N= 9 p=  18 kappa=   8 E= 10 beta1=  0 p-kappa= 10
+pow2             N=10 p=  20 kappa=   9 E= 11 beta1=  0 p-kappa= 11
+pow2             N=11 p=  22 kappa=  10 E= 12 beta1=  0 p-kappa= 12 (Bell: p(12)=22)
+pow2             N=12 p=  23 kappa=  10 E= 13 beta1=  0 p-kappa= 13
+pow2             N=13 p=  24 kappa=  10 E= 14 beta1=  0 p-kappa= 14
+pow2             N=14 p=  25 kappa=  10 E= 15 beta1=  0 p-kappa= 15
+pow2             N=15 p=  26 kappa=  10 E= 16 beta1=  0 p-kappa= 16 (Bell: p(16)=26)
+pow2             N=16 p=  28 kappa=  11 E= 17 beta1=  0 p-kappa= 17
+pow2             N=17 p=  30 kappa=  12 E= 18 beta1=  0 p-kappa= 18
+pow2             N=18 p=  32 kappa=  13 E= 19 beta1=  0 p-kappa= 19
+pow2             N=19 p=  34 kappa=  14 E= 20 beta1=  0 p-kappa= 20
+pow2             N=20 p=  36 kappa=  15 E= 21 beta1=  0 p-kappa= 21
+pow2             N=21 p=  38 kappa=  16 E= 22 beta1=  0 p-kappa= 22
+All stated values agree for N <= 21.
