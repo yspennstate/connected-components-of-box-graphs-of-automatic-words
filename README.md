@@ -6,6 +6,8 @@ Yitzchak Shmalo
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25115847
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25163655
+
 ## Abstract
 
 Bell asked whether, for a k-automatic word w, the number of connected components of the variety P_N(A_w), the
