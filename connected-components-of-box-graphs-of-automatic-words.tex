@@ -42,7 +42,7 @@ retaining the first $N+1$ coordinates of the point modules of $A_w$ \cite[Sectio
 correspond to maximal extendable boxes, families $S_0\times\cdots\times S_N$ of letters all of whose words have a common
 infinite right extension in $X_w$. Bell proved that when $p(n)=O(n)$ the number of maximal extendable boxes of each
 positive dimension is eventually affine \cite[Theorem~4.6]{Bell}, and that the number of all maximal extendable boxes is
-$k$-regular when $w$ is $k$-automatic \cite[Theorem~5.4]{Bell}.
+$k$-regular when $w$ is $k$-automatic \cite[Theorem~5.4]{Bell}. For automatic words and $k$-regular sequences we follow Allouche and Shallit \cite{AS03}. The theorem of Charlier, Rampersad and Shallit \cite{CRS} used below is proved through first-order logic, by the theorem of B\"uchi in the form given by Bruy\`ere, Hansel, Michaux and Villemaire \cite{BHMV}; Shallit's book \cite{Sh22} develops this approach.
 Irreducible components can meet, and the number of connected components of $P_N(A_w)$ is the subject of
 \cite[Question~8.1]{Bell}: for a $k$-automatic word $w$, is it always $k$-regular? Bell put the question in terms of words
 \cite[Section~8]{Bell}. Let $G_N$ be the graph with vertex set $\cL_{N+1}$, in which $u$ and $v$ are joined when they
@@ -383,6 +383,15 @@ E.~Guideng, \emph{The cycle rank of the box graph of an automatic word}, Zenodo,
 A.~Terras, \emph{Zeta Functions of Graphs: A Stroll through the Garden}, Cambridge Stud.\ Adv.\ Math.\ \textbf{128},
 Cambridge University Press, Cambridge, 2011. \url{https://doi.org/10.1017/CBO9780511760426}
 
+\bibitem{AS03}
+J.-P.~Allouche and J.~Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, Cambridge, 2003. \url{https://doi.org/10.1017/CBO9780511546563}
+
+\bibitem{BHMV}
+V.~Bruy\`ere, G.~Hansel, C.~Michaux and R.~Villemaire, \emph{Logic and $p$-recognizable sets of integers}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{1} (1994), 191--238. \url{https://doi.org/10.36045/bbms/1103408547}
+
+\bibitem{Sh22}
+J.~Shallit, \emph{The Logical Approach to Automatic Sequences: Exploring Combinatorics on Words with Walnut}, Cambridge University Press, Cambridge, 2022. \url{https://doi.org/10.1017/9781108775267}
+
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
@@ -398,18 +407,24 @@ Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
 \end{thebibliography}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~8.1 of \cite{Bell} was taken. An OpenAI Codex session (model
-gpt-6.2-sol) gave Theorem~\ref{thm:affine} for the component count, with Lemmas~\ref{lem:template} and~\ref{lem:mono},
-and Corollary~\ref{cor:auto}, and a second Codex session audited that proof without seeing the first session's notes. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as reviewer, proved the
-statement on edges; the reviewer proposed the word of Theorem~\ref{thm:counter}, and the session proved
-Theorem~\ref{thm:counter} and Example~\ref{ex:pow2}, wrote the present text and the script, and checked the citations
-against the sources. Another Claude session read the proofs. The question and the identification of the components of
-$P_N(A_w)$ with those of $G_N$ are Bell's \cite{Bell}, and the template construction follows his Lemmas~4.4 and~4.5; the
-decomposition of $\kappa$ through the cycle rank and the conjectures disproved here are Guideng's \cite{Gu}; the
-regularity of the factor complexity is the theorem of Charlier, Rampersad and Shallit \cite{CRS}. No proof assistant was
-used. The human author directed and authorized the final release of this paper, stands behind every mathematical claim,
-citation and any remaining error, and assumes full and sole scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~8.1 of \cite{Bell} was taken, and directed the work
+of the agents. The question and the identification of the components of $P_N(A_w)$ with those of $G_N$ are Bell's
+\cite{Bell}, and the template construction follows his Lemmas~4.4 and~4.5; the decomposition of $\kappa$ through the
+cycle rank and the conjectures disproved here are Guideng's \cite{Gu}; the regularity of the factor complexity is the
+theorem of Charlier, Rampersad and Shallit \cite{CRS}. Results known before this work are those cited; the remaining
+results are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI
+Codex agent gave Theorem~\ref{thm:affine} for the component count, with Lemmas~\ref{lem:template} and~\ref{lem:mono},
+and Corollary~\ref{cor:auto}, and a second Codex agent audited that proof without seeing the first agent's notes. A
+Claude Opus 5.5 agent, which consulted a second Claude model acting as reviewer, proved the statement on edges; the
+reviewer proposed the word of Theorem~\ref{thm:counter}, and the agent proved Theorem~\ref{thm:counter} and
+Example~\ref{ex:pow2}, wrote the present text and the script, and checked the citations against the sources. Another
+Claude agent read the proofs. No proof assistant was used. The author directed and authorized the release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly
+responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
